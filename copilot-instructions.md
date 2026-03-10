@@ -1,0 +1,1 @@
+/Users/karadigital/Documents/karadigital-projects/sopi/sopi-theme/AGENTS.md

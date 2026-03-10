@@ -1,0 +1,238 @@
+<footer
+  style="{% if section.settings.footer_bg %}background-image:url('{{ section.settings.footer_bg | image_url }}'){% endif %}"
+>
+  <div class="section__wrapper section__padding section__padding--big subscribe-form__wrapper">
+
+  <!-- Subscribe -->
+  <h2 class="font-outfit text-24sm-42lg semi-bold text-white text-center">
+    {{ section.settings.subscribe_title }}
+  </h2>
+
+  <form class="subscribe-form__form" method="post" action="{{ section.settings.subscribe_action }}">
+    <div class="subscribe-form__input">
+
+      <input
+        type="email"
+        name="email"
+        placeholder="{{ section.settings.subscribe_placeholder }}"
+        id="subscribeEmail"
+        required
+      >
+
+      {% if section.settings.subscribe_icon %}
+      <button type="submit" class="icon__wrapper" aria-label="Subscribe">
+        <img src="{{ section.settings.subscribe_icon | image_url }}" alt="">
+      </button>
+      {% endif %}
+
+    </div>
+
+    <p class="text-12sm-16lg text-center text-white-50">
+      {{ section.settings.subscribe_disclaimer }}
+    </p>
+  </form>
+
+
+  <!-- Footer Links -->
+  <div class="footer-links__container">
+
+  <!-- Products -->
+  <div class="footer-links__wrapper">
+  <p class="caption text-orange">Products</p>
+
+  <div class="footer-links__list">
+  {% for link in section.settings.products_menu.links %}
+  <a href="{{ link.url }}">
+  {{ link.title }}
+  </a>
+  {% endfor %}
+  </div>
+  </div>
+
+
+  <!-- Viture -->
+  <div class="footer-links__wrapper">
+  <p class="caption text-orange">Viture</p>
+
+  <div class="footer-links__list footer-links__list--columns">
+  {% for link in section.settings.viture_menu.links %}
+  <a href="{{ link.url }}">
+  {{ link.title }}
+  </a>
+  {% endfor %}
+  </div>
+  </div>
+
+  </div>
+
+
+  <!-- Bottom -->
+  <div class="footer-bottom__wrapper">
+
+  {% if section.settings.footer_logo %}
+  <img
+  src="{{ section.settings.footer_logo | image_url }}"
+  alt="Footer Logo"
+  width="120"
+  >
+  {% endif %}
+
+  <p class="caption text-white-48">
+  © {{ 'now' | date: "%Y" }} {{ section.settings.copyright }}
+  </p>
+
+
+  <div class="footer-bottom__list">
+  {% for link in section.settings.bottom_menu.links limit:3 %}
+  <a href="{{ link.url }}" class="caption text-white-48">
+  {{ link.title }}
+  </a>
+  {% endfor %}
+  </div>
+
+
+  <div class="footer-bottom__sosmed">
+
+  {% for block in section.blocks %}
+  {% if block.settings.icon != blank %}
+
+  <a
+  href="{{ block.settings.link }}"
+  target="{% if block.settings.new_tab %}_blank{% else %}_self{% endif %}"
+  class="icon__wrapper"
+  >
+
+  <img
+  src="{{ block.settings.icon | image_url }}"
+  alt="social icon"
+  >
+
+  </a>
+
+  {% endif %}
+  {% endfor %}
+
+  </div>
+
+  </div>
+
+  </div>
+</footer>
+
+
+{% schema %}
+{
+"name": "Footer",
+
+"settings": [
+
+{
+"type": "text",
+"id": "subscribe_title",
+"label": "Subscribe Title",
+"default": "Stay Up To Date On Features & Releases."
+},
+
+{
+"type": "text",
+"id": "subscribe_placeholder",
+"label": "Email Placeholder",
+"default": "Enter your email"
+},
+
+{
+"type": "url",
+"id": "subscribe_action",
+"label": "Form Action URL"
+},
+
+{
+"type": "image_picker",
+"id": "subscribe_icon",
+"label": "Submit Icon"
+},
+
+{
+"type": "textarea",
+"id": "subscribe_disclaimer",
+"label": "Subscribe Disclaimer"
+},
+
+{
+"type": "image_picker",
+"id": "footer_bg",
+"label": "Footer Background Image"
+},
+
+{
+"type": "image_picker",
+"id": "footer_logo",
+"label": "Footer Logo"
+},
+
+{
+"type": "text",
+"id": "copyright",
+"label": "Copyright Name",
+"default": "VITURE. All rights reserved."
+},
+
+{
+"type": "link_list",
+"id": "products_menu",
+"label": "Products Menu"
+},
+
+{
+"type": "link_list",
+"id": "viture_menu",
+"label": "Viture Menu"
+},
+
+{
+"type": "link_list",
+"id": "bottom_menu",
+"label": "Bottom Menu"
+}
+
+],
+
+"blocks": [
+
+{
+"type": "social",
+"name": "Social Icon",
+"settings": [
+
+{
+"type": "image_picker",
+"id": "icon",
+"label": "Icon"
+},
+
+{
+"type": "url",
+"id": "link",
+"label": "URL"
+},
+
+{
+"type": "checkbox",
+"id": "new_tab",
+"label": "Open in new tab",
+"default": true
+}
+
+]
+}
+
+],
+
+"presets": [
+{
+"name": "Footer"
+}
+]
+
+}
+{% endschema %}

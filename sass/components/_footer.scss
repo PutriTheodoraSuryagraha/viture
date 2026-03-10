@@ -1,0 +1,179 @@
+.shopify-section-group-footer-group {
+  display: block !important;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+footer {
+  background-color: $black-100;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.subscribe-form {
+  &__wrapper {
+    h2 {
+      padding-bottom: 2.625rem;
+    }
+  }
+  &__form {
+    display: grid;
+    row-gap: 1.75rem;
+    max-width: 700px;
+    margin: auto;
+    padding-bottom: 3.25rem;
+    @include tablet-up {
+      row-gap: 2rem;
+    }
+  }
+
+  &__input {
+    display: flex;
+    align-items: center;
+    padding: 1.25rem 0.375rem 1.125rem 1.25rem;
+    box-sizing: border-box;
+    border-radius: 999px;
+    overflow: hidden;
+    background: $white-8;
+    backdrop-filter: blur(40px);
+    height: 60px;
+  }
+
+  &__input input[type="email"] {
+    flex: 1;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: $white;
+    &::placeholder {
+      color: $white-48;
+    }
+  }
+}
+.footer-links {
+  &__container {
+    display: grid;
+    row-gap: 3rem;
+    align-items: flex-start;
+    padding-bottom: 2rem;
+    @include tablet-up {
+      grid-template-columns: 1fr 2fr;
+      padding-bottom: 3.75rem;
+    }
+  }
+  &__wrapper {
+    display: grid;
+    row-gap: 2rem;
+    @include tablet-up {
+      row-gap: 2.5rem;
+    }
+    &:first-of-type a {
+      color: $white;
+    }
+    &:last-of-type a {
+      color: $white-64;
+    }
+  }
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 2rem;
+    @include tablet-up {
+      row-gap: 1.375rem;
+      grid-template-columns: none;
+    }
+    @include desktop-up {
+      row-gap: 2rem;
+    }
+    &--columns {
+      @include tablet-up {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      @include desktop-up {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      @include monitor-up {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+  }
+}
+
+.footer-bottom {
+  &__wrapper {
+    display: grid;
+    grid-template-areas:
+      "image"
+      "copyright"
+      "list"
+      "sosmed";
+    row-gap: 2rem;
+    align-items: center;
+
+    padding-top: 2rem;
+    border-top: 1px solid $white-16;
+
+    @include tablet-up {
+      gap: 2.5rem;
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas:
+        "image copyright sosmed sosmed"
+        "list list list list";
+
+      border-top: none;
+      border-bottom: 1px solid $white-16;
+      padding-top: 0;
+      padding-bottom: 2.5rem;
+    }
+    @include desktop-up {
+      grid-template-areas: "image copyright list sosmed";
+    }
+    img {
+      width: 23px;
+      grid-area: image;
+      @include mobile {
+        margin: auto;
+      }
+    }
+    .caption {
+      grid-area: copyright;
+      @include mobile {
+        margin: auto;
+      }
+    }
+  }
+  &__list {
+    grid-area: list;
+    display: flex;
+    justify-content: space-between;
+    @include tablet-up {
+      column-gap: 2.5rem;
+      justify-content: start;
+    }
+  }
+  &__sosmed {
+    @include mobile {
+      justify-content: center;
+    }
+    grid-area: sosmed;
+    display: flex;
+    align-items: center;
+    column-gap: 12px;
+  }
+}
+
+.icon__wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  backdrop-filter: blur(40px);
+  margin-left: 3px;
+  background: $white-8;
+  cursor: pointer;
+}

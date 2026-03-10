@@ -1,0 +1,58 @@
+/*---
+
+These are the styles for the variables. Variables can be applied
+to any element, components, or pages. Refers to figma.
+
+Index
+- Base
+- Gray
+- Others
+
+*/
+
+/*-------------------------------------------*\
+Base
+\*-------------------------------------------*/
+$base-lightest: #f5f4f8;
+$base-lighter: #c0bdcd;
+/*-------------------------------------------*\
+Neutral
+\*-------------------------------------------*/
+$neutral-main: #ffffff;
+$neutral-lightest: #f5f5f5;
+$neutral-gray: #c6c6c6;
+$neutral-alt: #f5f5f5;
+$neutral-mid: #a3aed0;
+$neutral-darker: #5d5c5a;
+
+$neutral-100: #dcdcdc;
+$neutral-200: #d0d0d0;
+$neutral-300: #a4a4a4;
+$neutral-400: #888;
+/*-------------------------------------------*\
+Primary
+\*-------------------------------------------*/
+$primary: #13744a;
+$primary-light: #eff8f4;
+/*-------------------------------------------*\
+Secondary
+\*-------------------------------------------*/
+$secondary: #3076ff;
+/*-------------------------------------------*\
+Accent
+\*-------------------------------------------*/
+$cream: #f8e4bb;
+$error: #d82a4a;
+
+$black-100: rgba(12, 12, 12, 100%);
+$white: #ffffff;
+$white-8: rgba(255, 255, 255, 8%);
+
+$white-10: rgba(255, 255, 255, 1%);
+$white-16: rgba(255, 255, 255, 16%);
+
+$white-48: rgba(255, 255, 255, 48%);
+$white-50: rgba(255, 255, 255, 50%);
+$white-64: rgba(255, 255, 255, 64%);
+
+$orange: #ff5f34;

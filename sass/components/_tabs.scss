@@ -1,0 +1,33 @@
+.tabs {
+  &__wrapper {
+    display: flex;
+    border-radius: 8px;
+    justify-content: center;
+
+    width: max-content;
+    border: 1px solid $neutral-main;
+    margin: auto;
+
+    overflow: hidden;
+  }
+  &__item {
+    display: flex;
+    justify-content: center;
+
+    padding: 8px 1.625rem;
+    color: $base-lightest;
+    overflow: hidden;
+    cursor: pointer;
+    @include desktop-up {
+      min-width: 9.375rem;
+    }
+    @include mobile {
+      width: 100%;
+    }
+
+    &.active {
+      background-color: $neutral-main;
+      color: $neutral-base;
+    }
+  }
+}

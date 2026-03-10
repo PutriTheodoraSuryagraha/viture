@@ -1,0 +1,46 @@
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background-color: $neutral-main;
+  @include desktop-up {
+    padding: 2rem 5.125rem 1rem;
+  }
+}
+
+.nav {
+  &__list {
+    @include mobile {
+      display: none;
+    }
+    display: flex;
+    column-gap: 3.75rem;
+    align-items: center;
+  }
+  &__item {
+    cursor: pointer;
+  }
+  &__item.active {
+    position: relative;
+
+    .nav__link {
+      color: $primary;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      height: 5px;
+      width: 32px;
+      border-radius: 99px;
+      background-color: $primary;
+      bottom: -1rem;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+  &__link {
+    color: $neutral-mid;
+  }
+}

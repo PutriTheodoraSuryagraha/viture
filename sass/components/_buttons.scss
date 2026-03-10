@@ -1,0 +1,90 @@
+/*
+Your standard form button. Typically you'll want to use either
+a `<div>`, `<button>` or `<a>`, element:
+
+​```html
+<button type="button" class="usa-button">Button</button>
+```
+
+:hover       - Highlights when hovering.
+:disabled    - Dims the button when disabled.
+--primary    - Indicates button is the primary action.
+--secondary  - Indicates button is the secondary action.
+
+Index
+- Button
+
+*/
+
+/*-------------------------------------------*\
+Button
+\*-------------------------------------------*/
+button {
+  border: none;
+  background-color: transparent;
+}
+
+// Buttons
+
+.button {
+  display: flex;
+  column-gap: 10px;
+  justify-content: center;
+  align-items: center;
+
+  background-color: $primary;
+  border: 0;
+  border-radius: 99px;
+  min-width: 15.375rem;
+  width: max-content;
+  padding: 1rem 1.25rem;
+  height: 55px;
+  @include font-size(0.875rem, 0.875rem); //14px 14px
+  line-height: normal;
+  font-weight: 600;
+  text-decoration: none;
+  color: $neutral-main;
+  box-sizing: border-box;
+  text-align: center;
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    color: $neutral-main;
+
+    cursor: not-allowed;
+    opacity: 1;
+  }
+  cursor: pointer;
+  &:hover {
+    color: $neutral-main;
+  }
+  &--small {
+    padding: 0.625rem 1.25rem;
+    @include font-size(0.875rem, 0.875rem); //14px 14px
+    line-height: normal;
+    height: 40px;
+  }
+}
+
+.button--secondary {
+  background-color: $cream;
+  color: $primary;
+  &:hover {
+    color: $primary;
+  }
+}
+
+.button--white {
+  background-color: $neutral-main;
+  color: $primary;
+  &:hover {
+    color: $primary;
+  }
+}
+
+.button-dynamic {
+  width: 100%;
+  @include desktop-up {
+    width: max-content;
+  }
+}

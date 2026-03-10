@@ -1,0 +1,14 @@
+.banner__section {
+  background: url("/static/images/refer-bg.png") no-repeat center;
+  background-size: cover;
+  padding: 4rem 1.5rem;
+  display: flex;
+  min-height: 800px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  @include desktop-up {
+    min-height: 740px;
+  }
+}
